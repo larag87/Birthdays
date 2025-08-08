@@ -9,6 +9,7 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    
     @Query private var friends: [Friend]
     @Environment(\.modelContext) private var context
     @State private var newName = ""
@@ -17,13 +18,17 @@ struct ContentView: View {
     var body: some View {
         NavigationStack{
             
-            List(friends) { friend in
-                HStack{
-                    Text(friend.name)
-                    Spacer()
-                    Text(friend.birthday, format: .dateTime.month(.wide).day().year())
+            List{
+            ForEach(friends) { friend in
+                    HStack{
+                        Text(friend.name)
+                        Spacer()
+                        Text(friend.birthday, format: .dateTime.month(.wide).day().year())
+                    }
                 }
+                .onDelete(perform:deleteFriend)
             }
+                
             .navigationTitle(("Birthdays"))
             .safeAreaInset(edge: .bottom) {
                 VStack (alignment: .center, spacing: 20){
@@ -49,6 +54,14 @@ struct ContentView: View {
         }//end of list
         
     }//end of var body
+    func deleteFriend(at offsets: IndexSet){
+        for index in offsets {
+            let friendToDelete = friends[index]
+            context.delete(friendToDelete)
+        }
+    }
+    
+    
 }//end of struct view
 
 #Preview {
