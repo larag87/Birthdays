@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		BDD630902E46378800BF5773 /* Friend.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD6308F2E46378800BF5773 /* Friend.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		BDD630812E46369100BF5773 /* Birthdays.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Birthdays.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BDD6308F2E46378800BF5773 /* Friend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Friend.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +37,7 @@
 		BDD630782E46369100BF5773 = {
 			isa = PBXGroup;
 			children = (
+				BDD6308F2E46378800BF5773 /* Friend.swift */,
 				BDD630832E46369100BF5773 /* Birthdays */,
 				BDD630822E46369100BF5773 /* Products */,
 			);
@@ -119,6 +125,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BDD630902E46378800BF5773 /* Friend.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
